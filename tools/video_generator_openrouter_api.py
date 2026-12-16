@@ -43,7 +43,7 @@ class VideoGeneratorOpenRouterAPI:
         model: str = "google/veo-3.1-lite",
         base_url: str = "https://openrouter.ai/api/v1",
         http_referer: str = "",
-        app_title: str = "ViMax",
+        app_title: str = "ShotFlow",
     ):
         self.api_key = api_key
         self.model = model
@@ -59,9 +59,9 @@ class VideoGeneratorOpenRouterAPI:
         **kwargs,
     ) -> VideoOutput:
         progress = kwargs.get("progress")
-        request_timeout_seconds = _env_float("VIMAX_VIDEO_REQUEST_TIMEOUT_SECONDS", 60.0)
-        query_timeout_seconds = _env_float("VIMAX_VIDEO_QUERY_TIMEOUT_SECONDS", 600.0)
-        poll_interval_seconds = _env_float("VIMAX_VIDEO_POLL_INTERVAL_SECONDS", 10.0)
+        request_timeout_seconds = _env_float("SHOTFLOW_VIDEO_REQUEST_TIMEOUT_SECONDS", 60.0)
+        query_timeout_seconds = _env_float("SHOTFLOW_VIDEO_QUERY_TIMEOUT_SECONDS", 600.0)
+        poll_interval_seconds = _env_float("SHOTFLOW_VIDEO_POLL_INTERVAL_SECONDS", 10.0)
         payload = {
             "model": self.model,
             "prompt": prompt,
@@ -147,25 +147,25 @@ class VideoGeneratorOpenRouterAPI:
 def _video_options(model: str, aspect_ratio: str) -> dict:
     if model not in {"minimax/hailuo-3-max", "alibaba/happywan"}:
         return {
-            "duration": _env_int("VIMAX_OPENROUTER_VIDEO_DURATION", 8),
-            "resolution": os.environ.get("VIMAX_OPENROUTER_VIDEO_RESOLUTION", "720p"),
-            "generate_audio": _env_bool("VIMAX_OPENROUTER_GENERATE_AUDIO", True),
+            "duration": _env_int("SHOTFLOW_OPENROUTER_VIDEO_DURATION", 8),
+            "resolution": os.environ.get("SHOTFLOW_OPENROUTER_VIDEO_RESOLUTION", "720p"),
+            "generate_audio": _env_bool("SHOTFLOW_OPENROUTER_GENERATE_AUDIO", True),
         }
 
     happywan = model == "alibaba/happywan"
     low, high = (2, 45) if happywan else (5, 15)
     resolutions = ("480p", "720p", "1080p") if happywan else ("480p", "768p")
-    raw_duration = os.environ.get("VIMAX_OPENROUTER_VIDEO_DURATION", "8")
+    raw_duration = os.environ.get("SHOTFLOW_OPENROUTER_VIDEO_DURATION", "8")
     if raw_duration not in {str(n) for n in range(low, high + 1)}:
         raise ValueError(f"{model} requires a duration of {low} to {high} whole seconds, got {raw_duration!r}")
-    resolution = os.environ.get("VIMAX_OPENROUTER_VIDEO_RESOLUTION", resolutions[1])
+    resolution = os.environ.get("SHOTFLOW_OPENROUTER_VIDEO_RESOLUTION", resolutions[1])
     if resolution not in resolutions:
         raise ValueError(f"{model} requires {' or '.join(resolutions)} resolution, got {resolution!r}")
     if aspect_ratio not in {"21:9", "16:9", "4:3", "1:1", "3:4", "9:16"}:
         raise ValueError(f"{model} does not support aspect ratio {aspect_ratio!r}")
     options = {"duration": int(raw_duration), "resolution": resolution}
     if happywan:
-        options["generate_audio"] = _env_bool("VIMAX_OPENROUTER_GENERATE_AUDIO", True)
+        options["generate_audio"] = _env_bool("SHOTFLOW_OPENROUTER_GENERATE_AUDIO", True)
     return options
 
 

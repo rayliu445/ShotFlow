@@ -25,7 +25,7 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
             record = await executor.execute(ToolCall(name="write_json", arguments={"path": "data/a.json", "data": {"x": 1}}), TurnControl())
             self.assertTrue(record.result.ok)
             self.assertEqual(json.loads((Path(tmp) / "data" / "a.json").read_text())["x"], 1)
-            self.assertTrue((Path(tmp) / ".vimax" / "logs" / "tool_calls.jsonl").exists())
+            self.assertTrue((Path(tmp) / ".shotflow" / "logs" / "tool_calls.jsonl").exists())
 
     async def test_unknown_and_missing_argument_return_tool_errors(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -52,20 +52,20 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = build_builtin_registry(tmp, SessionIndex(tmp))
             self.assertIn("bash", [t["function"]["name"] for t in registry.list_function_tools()])
-            with patch.dict(os.environ, {"VIMAX_ENABLE_BASH": "", "VIMAX_ENABLE_RUN_SHELL": "1"}):
+            with patch.dict(os.environ, {"SHOTFLOW_ENABLE_BASH": "", "SHOTFLOW_ENABLE_RUN_SHELL": "1"}):
                 self.assertEqual((await registry.execute("bash", {"command": "pwd"})).metadata["error_type"], "disabled")
-            with patch.dict(os.environ, {"VIMAX_ENABLE_BASH": "1", "VIMAX_ENABLE_RUN_SHELL": ""}):
+            with patch.dict(os.environ, {"SHOTFLOW_ENABLE_BASH": "1", "SHOTFLOW_ENABLE_RUN_SHELL": ""}):
                 self.assertEqual((await registry.execute("run_shell", {"command": "pwd"})).metadata["error_type"], "disabled")
                 self.assertIn((await registry.execute("bash", {"command": "pwd"})).metadata["error_type"], {"no_session", "unavailable"})
                 self.assertEqual((await registry.execute("bash", {"command": "printenv"})).metadata["error_type"], "command_rejected")
 
     @unittest.skipUnless(os.name == "posix" and shutil.which("bash", path=os.defpath), "requires Bash")
     async def test_bash_uses_project_directory_real_bash_and_clean_environment(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"VIMAX_ENABLE_BASH": "1", "VIMAX_TEST_SECRET": "not-for-shell"}):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SHOTFLOW_ENABLE_BASH": "1", "SHOTFLOW_TEST_SECRET": "not-for-shell"}):
             index = SessionIndex(tmp)
             index.create(session_id="local-film")
             registry = build_builtin_registry(tmp, index)
-            result = await registry.execute("bash", {"command": 'shots=(intro ending); [[ -n "$BASH_VERSION" && -z "$VIMAX_TEST_SECRET" ]] && printf "%s" "${shots[1]}" > notes.txt'})
+            result = await registry.execute("bash", {"command": 'shots=(intro ending); [[ -n "$BASH_VERSION" && -z "$SHOTFLOW_TEST_SECRET" ]] && printf "%s" "${shots[1]}" > notes.txt'})
             self.assertTrue(result.ok, result.content)
             self.assertEqual((index.working_dir("local-film") / "notes.txt").read_text(), "ending")
             failed = await registry.execute("bash", {"command": "printf '%02000d' 0 >&2; exit 7", "output_limit": 1000})
@@ -75,7 +75,7 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
 
     @unittest.skipUnless(os.name == "posix" and shutil.which("bash", path=os.defpath), "requires Bash")
     async def test_bash_respects_timeout_and_turn_stop(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"VIMAX_ENABLE_BASH": "1"}):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"SHOTFLOW_ENABLE_BASH": "1"}):
             index = SessionIndex(tmp)
             index.create(session_id="local-film")
             registry = build_builtin_registry(tmp, index)
@@ -109,7 +109,7 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
             items = [{"content": "实现 TUI", "status": "in_progress"}, {"content": "补测试"}]
             written = await executor.execute(ToolCall(name="todo_write", arguments={"items": items}), TurnControl())
             self.assertTrue(written.result.ok)
-            todo_path = Path(tmp) / ".vimax" / "todo.json"
+            todo_path = Path(tmp) / ".shotflow" / "todo.json"
             self.assertTrue(todo_path.exists())
             payload = json.loads(todo_path.read_text())
             self.assertEqual(payload["items"][0]["content"], "实现 TUI")
@@ -118,7 +118,7 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
             read = await executor.execute(ToolCall(name="todo_read", arguments={}), TurnControl())
             self.assertTrue(read.result.ok)
             self.assertEqual(json.loads(read.result.content)["items"], payload["items"])
-            logs = (Path(tmp) / ".vimax" / "logs" / "tool_calls.jsonl").read_text()
+            logs = (Path(tmp) / ".shotflow" / "logs" / "tool_calls.jsonl").read_text()
             self.assertIn('"tool": "todo_write"', logs)
 
     async def test_todo_write_rejects_invalid_payload(self):
@@ -136,7 +136,7 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
     async def test_read_json_supports_virtual_session_json_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             index = SessionIndex(tmp)
-            record = index.create(session_id="20260630-125442-vimax", idea="surfing")
+            record = index.create(session_id="20260630-125442-shotflow", idea="surfing")
             registry = build_builtin_registry(tmp, index)
             executor = ToolExecutor(registry, index)
             result = await executor.execute(
@@ -145,25 +145,25 @@ class ToolRegistryTests(unittest.IsolatedAsyncioTestCase):
             )
             self.assertTrue(result.result.ok)
             payload = json.loads(result.result.content)
-            self.assertEqual(payload["session"]["session_id"], "20260630-125442-vimax")
-            self.assertEqual(payload["source"], ".vimax/sessions.json")
+            self.assertEqual(payload["session"]["session_id"], "20260630-125442-shotflow")
+            self.assertEqual(payload["source"], ".shotflow/sessions.json")
             self.assertTrue(result.result.metadata["virtual_path"])
 
     async def test_read_file_supports_virtual_session_log_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             index = SessionIndex(tmp)
-            record = index.create(session_id="20260630-125442-vimax", idea="surfing")
+            record = index.create(session_id="20260630-125442-shotflow", idea="surfing")
             index.append_turn_record(record["session_id"], {"turn_id": "turn-1", "status": "completed", "final_assistant_text": "done"})
             registry = build_builtin_registry(tmp, index)
             executor = ToolExecutor(registry, index)
             result = await executor.execute(
-                ToolCall(name="read_file", arguments={"path": ".vimax/logs/20260630-125442-vimax.log"}),
+                ToolCall(name="read_file", arguments={"path": ".shotflow/logs/20260630-125442-shotflow.log"}),
                 TurnControl(),
             )
             self.assertTrue(result.result.ok)
             payload = json.loads(result.result.content)
-            self.assertEqual(payload["session_id"], "20260630-125442-vimax")
-            self.assertEqual(payload["source"], ".vimax/logs/*.jsonl")
+            self.assertEqual(payload["session_id"], "20260630-125442-shotflow")
+            self.assertEqual(payload["source"], ".shotflow/logs/*.jsonl")
             self.assertEqual(payload["records"][0]["turn_id"], "turn-1")
             self.assertTrue(result.result.metadata["virtual_path"])
 

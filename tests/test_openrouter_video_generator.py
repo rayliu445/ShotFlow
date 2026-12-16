@@ -19,17 +19,17 @@ class OpenRouterVideoGeneratorTests(unittest.IsolatedAsyncioTestCase):
         content_url = f"{job_url}/content?index=0"
         cases = [
             ([], {}, 8, "768p", []),
-            (["first.png"], {"VIMAX_OPENROUTER_VIDEO_DURATION": "5"}, 5, "768p", ["first_frame"]),
+            (["first.png"], {"SHOTFLOW_OPENROUTER_VIDEO_DURATION": "5"}, 5, "768p", ["first_frame"]),
             (["first.png", "last.png"], {
-                "VIMAX_OPENROUTER_VIDEO_DURATION": "15",
-                "VIMAX_OPENROUTER_VIDEO_RESOLUTION": "480p",
-                "VIMAX_OPENROUTER_GENERATE_AUDIO": "true",
+                "SHOTFLOW_OPENROUTER_VIDEO_DURATION": "15",
+                "SHOTFLOW_OPENROUTER_VIDEO_RESOLUTION": "480p",
+                "SHOTFLOW_OPENROUTER_GENERATE_AUDIO": "true",
             }, 15, "480p", ["first_frame", "last_frame"]),
         ]
         for paths, env, duration, resolution, frame_types in cases:
             with (
                 self.subTest(paths=paths),
-                patch.dict(os.environ, {"VIMAX_VIDEO_POLL_INTERVAL_SECONDS": "0", **env}, clear=True),
+                patch.dict(os.environ, {"SHOTFLOW_VIDEO_POLL_INTERVAL_SECONDS": "0", **env}, clear=True),
                 patch.object(api, "image_path_to_b64", side_effect=lambda path, mime: path),
                 patch.object(api, "_post_json", return_value=(202, {"id": "job-h3", "polling_url": job_url})) as submit,
                 patch.object(api, "_get_json", return_value=(200, {"status": "completed", "unsigned_urls": [content_url]})) as poll,
@@ -53,10 +53,10 @@ class OpenRouterVideoGeneratorTests(unittest.IsolatedAsyncioTestCase):
     async def test_hailuo_max_rejects_unsupported_options_before_submit(self):
         generator = VideoGeneratorOpenRouterAPI(api_key="test-key", model="minimax/hailuo-3-max")
         for env, ratio, error in [
-            ({"VIMAX_OPENROUTER_VIDEO_DURATION": "4"}, "16:9", "duration"),
-            ({"VIMAX_OPENROUTER_VIDEO_DURATION": "16"}, "16:9", "duration"),
-            ({"VIMAX_OPENROUTER_VIDEO_DURATION": "8.5"}, "16:9", "duration"),
-            ({"VIMAX_OPENROUTER_VIDEO_RESOLUTION": "720p"}, "16:9", "resolution"),
+            ({"SHOTFLOW_OPENROUTER_VIDEO_DURATION": "4"}, "16:9", "duration"),
+            ({"SHOTFLOW_OPENROUTER_VIDEO_DURATION": "16"}, "16:9", "duration"),
+            ({"SHOTFLOW_OPENROUTER_VIDEO_DURATION": "8.5"}, "16:9", "duration"),
+            ({"SHOTFLOW_OPENROUTER_VIDEO_RESOLUTION": "720p"}, "16:9", "resolution"),
             ({}, "2:1", "aspect ratio"),
         ]:
             with self.subTest(env=env, ratio=ratio), patch.dict(os.environ, env, clear=True), patch.object(api, "_post_json") as submit:
@@ -69,14 +69,14 @@ class OpenRouterVideoGeneratorTests(unittest.IsolatedAsyncioTestCase):
         generator = VideoGeneratorOpenRouterAPI(api_key="test", model=model)
         for paths, settings, expected in [
             ([], {}, (8, "720p", True)),
-            (["a"], {"VIMAX_OPENROUTER_VIDEO_DURATION": "2"}, (2, "720p", True)),
-            (["a", "b"], {"VIMAX_OPENROUTER_VIDEO_DURATION": "45",
-                          "VIMAX_OPENROUTER_VIDEO_RESOLUTION": "1080p",
-                          "VIMAX_OPENROUTER_GENERATE_AUDIO": "false"}, (45, "1080p", False)),
+            (["a"], {"SHOTFLOW_OPENROUTER_VIDEO_DURATION": "2"}, (2, "720p", True)),
+            (["a", "b"], {"SHOTFLOW_OPENROUTER_VIDEO_DURATION": "45",
+                          "SHOTFLOW_OPENROUTER_VIDEO_RESOLUTION": "1080p",
+                          "SHOTFLOW_OPENROUTER_GENERATE_AUDIO": "false"}, (45, "1080p", False)),
         ]:
             with (
                 self.subTest(paths=paths),
-                patch.dict(os.environ, {"VIMAX_VIDEO_POLL_INTERVAL_SECONDS": "0", **settings}, clear=True),
+                patch.dict(os.environ, {"SHOTFLOW_VIDEO_POLL_INTERVAL_SECONDS": "0", **settings}, clear=True),
                 patch.object(api, "image_path_to_b64", side_effect=lambda path, mime: path),
                 patch.object(api, "_post_json", return_value=(202, {"id": "wan", "polling_url": "/videos/wan"})) as submit,
                 patch.object(api, "_get_json", return_value=(200, {"status": "completed", "unsigned_urls": ["https://cdn.example/out.mp4"]})),
@@ -94,8 +94,8 @@ class OpenRouterVideoGeneratorTests(unittest.IsolatedAsyncioTestCase):
     async def test_happywan_rejects_unsupported_options_without_submitting(self):
         generator = VideoGeneratorOpenRouterAPI(api_key="test", model="alibaba/happywan")
         for env, ratio in [
-            ({"VIMAX_OPENROUTER_VIDEO_DURATION": n}, "16:9") for n in ("1", "46", "8.5")
-        ] + [({"VIMAX_OPENROUTER_VIDEO_RESOLUTION": "768p"}, "16:9"), ({}, "2:1")]:
+            ({"SHOTFLOW_OPENROUTER_VIDEO_DURATION": n}, "16:9") for n in ("1", "46", "8.5")
+        ] + [({"SHOTFLOW_OPENROUTER_VIDEO_RESOLUTION": "768p"}, "16:9"), ({}, "2:1")]:
             with self.subTest(env=env, ratio=ratio), patch.dict(os.environ, env, clear=True), patch.object(api, "_post_json") as submit:
                 with self.assertRaises(ValueError):
                     await generator.generate_single_video("walk", aspect_ratio=ratio)

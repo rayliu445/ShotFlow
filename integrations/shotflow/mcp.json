@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "vimax": {
+    "shotflow": {
       "type": "stdio",
-      "command": "vimax",
+      "command": "shotflow",
       "args": ["mcp"]
     }
   }

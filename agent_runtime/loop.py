@@ -46,7 +46,7 @@ class AgentLoop:
         registry, executor, extra_parts = self.tool_registry, self.tool_executor, []
         if skills:
             from .skills import turn_skills
-            catalog, specs = turn_skills(self.session_index, can_edit=bool(registry.get_spec("vimax_narrative_planning")))
+            catalog, specs = turn_skills(self.session_index, can_edit=bool(registry.get_spec("shotflow_narrative_planning")))
             extra_parts = [catalog]
             registry = registry.extended(specs)
             executor = ToolExecutor(registry, self.session_index)
@@ -211,10 +211,10 @@ def _openai_tool_call(call: ToolCall) -> dict[str, Any]:
 
 
 def build_runtime(workspace_root: str | Path = ".", llm: Any | None = None, adapter_specs: list[Any] | None = None) -> AgentLoop:
-    from .vimax_adapters import build_vimax_adapter_specs
+    from .shotflow_adapters import build_shotflow_adapter_specs
     root = Path(workspace_root).resolve()
     session_index = SessionIndex(root)
-    specs = adapter_specs if adapter_specs is not None else build_vimax_adapter_specs(root, session_index)
+    specs = adapter_specs if adapter_specs is not None else build_shotflow_adapter_specs(root, session_index)
     registry = build_builtin_registry(root, session_index, specs)
     executor = ToolExecutor(registry, session_index)
     prompt_builder = PromptBuilder(root / "prompts", session_index, registry)

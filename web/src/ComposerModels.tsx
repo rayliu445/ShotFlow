@@ -105,7 +105,7 @@ function ModelOptions({onSaved}: {onSaved: (config: AgentConfig) => void}) {
     {models ? fields.map(({key, label, Icon}) => <div key={key} className="model-field">
       <label htmlFor={'model-' + key}><Icon size={15} />{label}</label>
       <select id={'model-' + key} disabled={saving || models[key].locked}
-        title={models[key].locked ? 'Set by VIMAX_' + key.toUpperCase() + '_MODEL' : undefined}
+        title={models[key].locked ? 'Set by SHOTFLOW_' + key.toUpperCase() + '_MODEL' : undefined}
         value={custom[key] ? '' : draft[key] ?? models[key].current}
         onChange={(e) => {
           setCustom({...custom, [key]: !e.target.value});

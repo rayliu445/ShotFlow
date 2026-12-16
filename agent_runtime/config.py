@@ -50,11 +50,11 @@ def config_value(section: str, key: str, env_names: list[str], default: str = ""
 
 
 def llm_model(workspace_root: str | Path = ".") -> str:
-    return config_value("llm", "model", ["VIMAX_LLM_MODEL"], DEFAULT_LLM_MODEL, workspace_root)
+    return config_value("llm", "model", ["SHOTFLOW_LLM_MODEL"], DEFAULT_LLM_MODEL, workspace_root)
 
 
 def narrative_max_tokens(workspace_root: str | Path = ".") -> int:
-    raw = os.environ.get("VIMAX_NARRATIVE_MAX_TOKENS")
+    raw = os.environ.get("SHOTFLOW_NARRATIVE_MAX_TOKENS")
     if raw is None:
         section = load_agent_config(workspace_root).get("llm", {})
         raw = section.get("max_completion_tokens") if isinstance(section, dict) else None
@@ -67,27 +67,27 @@ def narrative_max_tokens(workspace_root: str | Path = ".") -> int:
 
 
 def llm_model_provider(workspace_root: str | Path = ".") -> str:
-    return config_value("llm", "model_provider", ["VIMAX_LLM_MODEL_PROVIDER"], DEFAULT_LLM_MODEL_PROVIDER, workspace_root)
+    return config_value("llm", "model_provider", ["SHOTFLOW_LLM_MODEL_PROVIDER"], DEFAULT_LLM_MODEL_PROVIDER, workspace_root)
 
 
 def llm_base_url(workspace_root: str | Path = ".") -> str:
-    return config_value("llm", "base_url", ["VIMAX_LLM_BASE_URL"], DEFAULT_LLM_BASE_URL, workspace_root)
+    return config_value("llm", "base_url", ["SHOTFLOW_LLM_BASE_URL"], DEFAULT_LLM_BASE_URL, workspace_root)
 
 
 def llm_api_key(workspace_root: str | Path = ".") -> str:
-    return config_value("llm", "api_key", ["VIMAX_LLM_API_KEY", "VIMAX_API_KEY"], "", workspace_root)
+    return config_value("llm", "api_key", ["SHOTFLOW_LLM_API_KEY", "SHOTFLOW_API_KEY"], "", workspace_root)
 
 
 def image_model(workspace_root: str | Path = ".") -> str:
-    return config_value("image", "model", ["VIMAX_IMAGE_MODEL"], DEFAULT_IMAGE_MODEL, workspace_root)
+    return config_value("image", "model", ["SHOTFLOW_IMAGE_MODEL"], DEFAULT_IMAGE_MODEL, workspace_root)
 
 
 def image_base_url(workspace_root: str | Path = ".") -> str:
-    return config_value("image", "base_url", ["VIMAX_IMAGE_BASE_URL"], DEFAULT_IMAGE_BASE_URL, workspace_root)
+    return config_value("image", "base_url", ["SHOTFLOW_IMAGE_BASE_URL"], DEFAULT_IMAGE_BASE_URL, workspace_root)
 
 
 def image_api_key(workspace_root: str | Path = ".") -> str:
-    return config_value("image", "api_key", ["VIMAX_IMAGE_API_KEY", "VIMAX_LLM_API_KEY", "VIMAX_API_KEY"], llm_api_key(workspace_root), workspace_root)
+    return config_value("image", "api_key", ["SHOTFLOW_IMAGE_API_KEY", "SHOTFLOW_LLM_API_KEY", "SHOTFLOW_API_KEY"], llm_api_key(workspace_root), workspace_root)
 
 
 def image_num_candidates(workspace_root: str | Path = ".") -> int:
@@ -96,43 +96,43 @@ def image_num_candidates(workspace_root: str | Path = ".") -> int:
 
 
 def embedding_model(workspace_root: str | Path = ".") -> str:
-    return config_value("embedding", "model", ["VIMAX_EMBEDDING_MODEL"], DEFAULT_EMBEDDING_MODEL, workspace_root)
+    return config_value("embedding", "model", ["SHOTFLOW_EMBEDDING_MODEL"], DEFAULT_EMBEDDING_MODEL, workspace_root)
 
 
 def embedding_model_provider(workspace_root: str | Path = ".") -> str:
-    return config_value("embedding", "model_provider", ["VIMAX_EMBEDDING_MODEL_PROVIDER"], DEFAULT_EMBEDDING_MODEL_PROVIDER, workspace_root)
+    return config_value("embedding", "model_provider", ["SHOTFLOW_EMBEDDING_MODEL_PROVIDER"], DEFAULT_EMBEDDING_MODEL_PROVIDER, workspace_root)
 
 
 def embedding_base_url(workspace_root: str | Path = ".") -> str:
-    return config_value("embedding", "base_url", ["VIMAX_EMBEDDING_BASE_URL"], "", workspace_root)
+    return config_value("embedding", "base_url", ["SHOTFLOW_EMBEDDING_BASE_URL"], "", workspace_root)
 
 
 def embedding_api_key(workspace_root: str | Path = ".") -> str:
-    return config_value("embedding", "api_key", ["VIMAX_EMBEDDING_API_KEY"], "", workspace_root)
+    return config_value("embedding", "api_key", ["SHOTFLOW_EMBEDDING_API_KEY"], "", workspace_root)
 
 
 def reranker_model(workspace_root: str | Path = ".") -> str:
-    return config_value("reranker", "model", ["VIMAX_RERANKER_MODEL"], DEFAULT_RERANKER_MODEL, workspace_root)
+    return config_value("reranker", "model", ["SHOTFLOW_RERANKER_MODEL"], DEFAULT_RERANKER_MODEL, workspace_root)
 
 
 def reranker_base_url(workspace_root: str | Path = ".") -> str:
-    return config_value("reranker", "base_url", ["VIMAX_RERANKER_BASE_URL"], "", workspace_root)
+    return config_value("reranker", "base_url", ["SHOTFLOW_RERANKER_BASE_URL"], "", workspace_root)
 
 
 def reranker_api_key(workspace_root: str | Path = ".") -> str:
-    return config_value("reranker", "api_key", ["VIMAX_RERANKER_API_KEY"], "", workspace_root)
+    return config_value("reranker", "api_key", ["SHOTFLOW_RERANKER_API_KEY"], "", workspace_root)
 
 
 def video_model(workspace_root: str | Path = ".") -> str:
-    return config_value("video", "model", ["VIMAX_VIDEO_MODEL"], DEFAULT_VIDEO_MODEL, workspace_root)
+    return config_value("video", "model", ["SHOTFLOW_VIDEO_MODEL"], DEFAULT_VIDEO_MODEL, workspace_root)
 
 
 def video_base_url(workspace_root: str | Path = ".") -> str:
-    return config_value("video", "base_url", ["VIMAX_VIDEO_BASE_URL"], DEFAULT_VIDEO_BASE_URL, workspace_root)
+    return config_value("video", "base_url", ["SHOTFLOW_VIDEO_BASE_URL"], DEFAULT_VIDEO_BASE_URL, workspace_root)
 
 
 def video_api_key(workspace_root: str | Path = ".") -> str:
-    return config_value("video", "api_key", ["VIMAX_VIDEO_API_KEY", "VIMAX_LLM_API_KEY", "VIMAX_API_KEY"], llm_api_key(workspace_root), workspace_root)
+    return config_value("video", "api_key", ["SHOTFLOW_VIDEO_API_KEY", "SHOTFLOW_LLM_API_KEY", "SHOTFLOW_API_KEY"], llm_api_key(workspace_root), workspace_root)
 
 
 def api_provider_from_base_url(base_url: str) -> str:

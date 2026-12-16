@@ -25,15 +25,15 @@ async function snapshot(id) {
 }
 
 beforeAll(async () => {
-  root = await mkdtemp(path.join(os.tmpdir(), 'vimax-bridge-'));
-  await mkdir(path.join(root, '.vimax/logs'), {recursive: true});
+  root = await mkdtemp(path.join(os.tmpdir(), 'shotflow-bridge-'));
+  await mkdir(path.join(root, '.shotflow/logs'), {recursive: true});
   for (const id of ['alpha', 'beta']) await mkdir(path.join(root, '.working_dir', id), {recursive: true});
   await writeFile(path.join(root, '.working_dir/beta/clip.mp4'), Buffer.alloc(1024 * 1024, 7));
-  await writeFile(path.join(root, '.vimax/sessions.json'), JSON.stringify({sessions: {beta: {session_id: 'beta'}}}));
+  await writeFile(path.join(root, '.shotflow/sessions.json'), JSON.stringify({sessions: {beta: {session_id: 'beta'}}}));
   server = spawn(process.execPath, [path.join(here, 'server.mjs')], {env: {
-    ...process.env, VIMAX_WORKSPACE_ROOT: root, VIMAX_WEB_PORT: '0', VIMAX_WEB_HOST: '127.0.0.1',
-    VIMAX_AGENT_COMMAND: process.execPath, VIMAX_AGENT_ARGS: '', VIMAX_AGENT_ENTRY: path.join(here, 'test/controlled-agent.mjs'),
-    VIMAX_PYTHON_CMD: process.env.VIMAX_PYTHON_CMD || 'python3',
+    ...process.env, SHOTFLOW_WORKSPACE_ROOT: root, SHOTFLOW_WEB_PORT: '0', SHOTFLOW_WEB_HOST: '127.0.0.1',
+    SHOTFLOW_AGENT_COMMAND: process.execPath, SHOTFLOW_AGENT_ARGS: '', SHOTFLOW_AGENT_ENTRY: path.join(here, 'test/controlled-agent.mjs'),
+    SHOTFLOW_PYTHON_CMD: process.env.SHOTFLOW_PYTHON_CMD || 'python3',
   }, stdio: ['ignore', 'pipe', 'inherit']});
   const [line] = await once(server.stdout, 'data');
   base = String(line).trim().split(' ').at(-1);

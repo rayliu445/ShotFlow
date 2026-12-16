@@ -27,7 +27,7 @@ readline.createInterface({input: process.stdin}).on('line', async (line) => {
   await writeFile(`.working_dir/${sessionId}/storyboard.json`, '{}');
   while (!existsSync('finish-turn')) await delay(10);
   const record = {session_id: sessionId, turn_id, raw_user_input: text, steering_inputs: steering, final_assistant_text: 'planned'};
-  await appendFile('.vimax/logs/loop_history.jsonl', JSON.stringify(record) + '\n');
+  await appendFile('.shotflow/logs/loop_history.jsonl', JSON.stringify(record) + '\n');
   emit({type: 'done', turn_id, assistant: 'planned'});
   emit({type: 'session', session: {active_session_id: sessionId}});
   running = false;

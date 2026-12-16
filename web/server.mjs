@@ -20,10 +20,10 @@ import {
 } from './server-lib.mjs';
 
 const webRoot = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(process.env.VIMAX_WORKSPACE_ROOT || path.resolve(webRoot, '..'));
-const skillPreference = path.join(repoRoot, '.vimax', 'web-skills.json');
+const repoRoot = path.resolve(process.env.SHOTFLOW_WORKSPACE_ROOT || path.resolve(webRoot, '..'));
+const skillPreference = path.join(repoRoot, '.shotflow', 'web-skills.json');
 const execFileAsync = promisify(execFile);
-const packagedCli = path.join(path.dirname(process.env.VIMAX_AGENT_ENTRY || ''), 'main_cli.py');
+const packagedCli = path.join(path.dirname(process.env.SHOTFLOW_AGENT_ENTRY || ''), 'main_cli.py');
 const cliEntry = path.isAbsolute(packagedCli) && existsSync(packagedCli) ? packagedCli : path.resolve(webRoot, '../main_cli.py');
 
 async function skillsEnabled() {
@@ -31,9 +31,9 @@ async function skillsEnabled() {
   catch (err) { if (err.code === 'ENOENT') return false; throw err; }
 }
 const isDev = process.argv.includes('--dev');
-const host = process.env.VIMAX_WEB_HOST || '127.0.0.1';
-const port = Number(process.env.VIMAX_WEB_PORT || 4173);
-const configuredUploadLimit = Number(process.env.VIMAX_WEB_UPLOAD_MAX_BYTES || 100 * 1024 * 1024);
+const host = process.env.SHOTFLOW_WEB_HOST || '127.0.0.1';
+const port = Number(process.env.SHOTFLOW_WEB_PORT || 4173);
+const configuredUploadLimit = Number(process.env.SHOTFLOW_WEB_UPLOAD_MAX_BYTES || 100 * 1024 * 1024);
 const uploadMaxBytes = Number.isFinite(configuredUploadLimit) && configuredUploadLimit > 0
   ? configuredUploadLimit
   : 100 * 1024 * 1024;
@@ -193,9 +193,9 @@ const server = createServer(async (request, response) => {
     if (url.pathname === '/api/health' && request.method === 'GET') {
       return sendJson(response, 200, {ok: true, agentRunning: Boolean(agentProcess), activeSessionId});
     }
-    if (url.pathname === '/assets/vimax.png' && request.method === 'GET') {
+    if (url.pathname === '/assets/shotflow.png' && request.method === 'GET') {
       response.writeHead(200, {'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600'});
-      await pipeline(createReadStream(process.env.VIMAX_LOGO_PATH || path.join(repoRoot, 'assets', 'vimax.png')), response);
+      await pipeline(createReadStream(process.env.SHOTFLOW_LOGO_PATH || path.join(repoRoot, 'assets', 'shotflow.png')), response);
       return;
     }
     if (vite) {
@@ -220,7 +220,7 @@ if (isDev) {
 }
 
 server.listen(port, host, () => {
-  console.log(`ViMax Web: http://${host}:${server.address().port}`);
+  console.log(`ShotFlow Web: http://${host}:${server.address().port}`);
 });
 
 process.on('SIGINT', shutdown);
@@ -241,7 +241,7 @@ async function startAgent({newSession, sessionId, projectName = ''}) {
       ? ['--session', sessionId]
       : [];
   activeSessionId = sessionId;
-  const agentEntry = process.env.VIMAX_AGENT_ENTRY || 'main_agent.py';
+  const agentEntry = process.env.SHOTFLOW_AGENT_ENTRY || 'main_agent.py';
   const child = spawn(command, [...args, agentEntry, '--jsonl', '--stdin-repl', '--web-bridge', ...sessionArgs], {
     cwd: repoRoot,
     env: process.env,
@@ -413,7 +413,7 @@ function stopAgent(reason) {
   rejectUnacknowledgedSteers();
   child.stdin.end();
   // asyncio.run handles SIGINT by cancelling tasks so the Bash tool can reap its process group.
-  child.kill(process.platform !== 'win32' && process.env.VIMAX_ENABLE_BASH === '1' ? 'SIGINT' : 'SIGTERM');
+  child.kill(process.platform !== 'win32' && process.env.SHOTFLOW_ENABLE_BASH === '1' ? 'SIGINT' : 'SIGTERM');
   const message = reason === 'switch'
     ? 'Switching workspace'
     : reason === 'config'
@@ -423,8 +423,8 @@ function stopAgent(reason) {
 }
 
 function agentCommand() {
-  if (process.env.VIMAX_AGENT_COMMAND) {
-    return {command: process.env.VIMAX_AGENT_COMMAND, args: splitArgs(process.env.VIMAX_AGENT_ARGS || '')};
+  if (process.env.SHOTFLOW_AGENT_COMMAND) {
+    return {command: process.env.SHOTFLOW_AGENT_COMMAND, args: splitArgs(process.env.SHOTFLOW_AGENT_ARGS || '')};
   }
   return pythonCommand();
 }
@@ -440,7 +440,7 @@ function runShotAction(body) {
     let tail = '';
     worker.stdout.setEncoding('utf8').on('data', chunk => { tail = (tail + chunk).slice(-2048); });
     worker.stdin.on('error', () => {});
-    worker.once('error', () => reject(new Error('Could not start the ViMax Python runtime.')));
+    worker.once('error', () => reject(new Error('Could not start the ShotFlow Python runtime.')));
     worker.once('close', code => {
       if (shotWorker === worker) shotWorker = null;
       if (code === 0) return resolve();
@@ -452,9 +452,9 @@ function runShotAction(body) {
 }
 
 function pythonCommand() {
-  const configuredPython = process.env.VIMAX_PYTHON_CMD;
+  const configuredPython = process.env.SHOTFLOW_PYTHON_CMD;
   if (configuredPython) return {command: configuredPython, args: []};
-  const bundledUv = process.env.VIMAX_UV_CMD || path.join(process.env.HOME || '', '.local', 'bin', 'uv');
+  const bundledUv = process.env.SHOTFLOW_UV_CMD || path.join(process.env.HOME || '', '.local', 'bin', 'uv');
   if (bundledUv && existsSync(bundledUv)) return {command: bundledUv, args: ['run', 'python']};
   const venvPython = path.join(repoRoot, '.venv', 'bin', 'python3');
   if (existsSync(venvPython)) return {command: venvPython, args: []};

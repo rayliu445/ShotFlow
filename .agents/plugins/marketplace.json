@@ -1,10 +1,10 @@
 {
-  "name": "vimax-local",
-  "interface": { "displayName": "ViMax Plugins" },
+  "name": "shotflow-local",
+  "interface": { "displayName": "ShotFlow Plugins" },
   "plugins": [
     {
-      "name": "vimax",
-      "source": { "source": "local", "path": "./integrations/vimax" },
+      "name": "shotflow",
+      "source": { "source": "local", "path": "./integrations/shotflow" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

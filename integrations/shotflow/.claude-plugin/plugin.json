@@ -1,0 +1,8 @@
+{
+  "name": "shotflow",
+  "version": "0.1.0",
+  "description": "Plan storyboards, render videos, and inspect artifacts using ShotFlow.",
+  "author": { "name": "rayliu445" },
+  "repository": "https://github.com/rayliu445/ShotFlow",
+  "license": "MIT"
+}

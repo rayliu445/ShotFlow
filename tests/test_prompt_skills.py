@@ -14,7 +14,7 @@ from main_cli import main
 
 
 def test_discover_workspace_override_and_load_on_demand(tmp_path):
-    folder = tmp_path / ".vimax/skills/material-light"
+    folder = tmp_path / ".shotflow/skills/material-light"
     folder.mkdir(parents=True)
     file = folder / "SKILL.md"
     file.write_text("---\nname: material-light\ndescription: Window reflections\n---\nBody only after load")
@@ -36,13 +36,13 @@ def test_post_plan_refinement_is_opt_in_and_turn_scoped(tmp_path):
     def plan(_):
         shot.mkdir(parents=True)
         (shot / "shot_description.json").write_text('{"idx":0,"ff_desc":"Window","audio_desc":"Rain"}')
-        return ToolResult("vimax_narrative_planning", True, "Planned")
-    reg = ToolRegistry([ToolSpec("vimax_narrative_planning", "Normal planner", plan)])
+        return ToolResult("shotflow_narrative_planning", True, "Planned")
+    reg = ToolRegistry([ToolSpec("shotflow_narrative_planning", "Normal planner", plan)])
     def call(tool, **args):
         return AssistantMessage(tool_calls=[ToolCall(name=tool, arguments=args)])
     edit = call("refine_shot_prompt", shot="script2video/shots/0", file="shot_description.json", field="ff_desc",
                 before="Window", after="Window with side-lit glass")
-    responses = [edit, call("vimax_narrative_planning"), call("load_skill", name="material-light"), edit,
+    responses = [edit, call("shotflow_narrative_planning"), call("load_skill", name="material-light"), edit,
                  AssistantMessage(text="done"), call("load_skill", name="material-light"), AssistantMessage(text="off")]
     llm = AsyncMock()
     llm.complete.side_effect = responses

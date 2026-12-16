@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/vimax/
+      url: https://pypi.org/project/shotflow/
     permissions:
       id-token: write
     steps:

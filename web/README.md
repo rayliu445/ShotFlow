@@ -1,6 +1,6 @@
-# ViMax Web
+# ShotFlow Web
 
-The Web workspace uses the existing ViMax agent loop and JSONL event stream. It does not implement workflow decisions in the browser.
+The Web workspace uses the existing ShotFlow agent loop and JSONL event stream. It does not implement workflow decisions in the browser.
 
 The runtime and production build support Node.js 18 or newer. For the Web test suite (`npm test`), use Node.js 22 LTS or newer supported by Vitest.
 
@@ -12,7 +12,7 @@ The **Skills** switch in the composer enables optional [prompt skills](../integr
 
 Open a shot description or frame prompt and choose **Edit** to change its text. Saving does not start a render. **Regenerate** under a keyframe or clip replaces just that asset after generation succeeds; other shots and previously exported movies are unchanged.
 
-From the `ViMax` repository root, create the private local agent configuration once:
+From the `ShotFlow` repository root, create the private local agent configuration once:
 
 ```bash
 cp configs/agent.example.yaml configs/agent.local.yaml
@@ -27,10 +27,10 @@ npm run dev
 Or from the repository root:
 
 ```bash
-./vimax web
+./shotflow web
 ```
 
-The default address is `http://127.0.0.1:4173`. Override it with `VIMAX_WEB_HOST` and `VIMAX_WEB_PORT`.
+The default address is `http://127.0.0.1:4173`. Override it with `SHOTFLOW_WEB_HOST` and `SHOTFLOW_WEB_PORT`.
 
 One project can run a prompt at a time. While it plans or renders, you can browse other projects and play their videos. Return to the running project or reload the page to see its current progress without resending your prompt. Live progress is kept by the Web server; restarting the server is not the same as reloading the browser.
 
@@ -48,7 +48,7 @@ Production mode:
 cd web
 npm run build
 cd ..
-./vimax web start
+./shotflow web start
 ```
 
-Agent credentials continue to come from ViMax environment variables or `configs/agent.local.yaml`.
+Agent credentials continue to come from ShotFlow environment variables or `configs/agent.local.yaml`.

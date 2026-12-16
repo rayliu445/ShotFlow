@@ -60,7 +60,7 @@ def frame(root, shot, stem):
 
 
 async def render(root, shot, kind, ratio, workspace):
-    from .vimax_adapters import _build_chat_model, _build_image_generator, _build_video_generator
+    from .shotflow_adapters import _build_chat_model, _build_image_generator, _build_video_generator
     from .config import image_num_candidates
     from pipelines.script2video_pipeline import Script2VideoPipeline
 

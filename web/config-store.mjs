@@ -69,7 +69,7 @@ function publicConfig(payload) {
   }
   const models = composerModels(sections);
   const choices = (kind) => {
-    const base = process.env['VIMAX_' + kind.toUpperCase() + '_BASE_URL'] || sections[kind].base_url || MODEL_DEFAULTS[kind][1];
+    const base = process.env['SHOTFLOW_' + kind.toUpperCase() + '_BASE_URL'] || sections[kind].base_url || MODEL_DEFAULTS[kind][1];
     let host;
     try { host = new URL(base).hostname; } catch { /* custom endpoint */ }
     return formats.profiles[formats[kind][host + '/' + models[kind].current]] || ['16:9'];
@@ -99,7 +99,7 @@ const MODEL_DEFAULTS = {
 function composerModels(sections) {
   const models = {};
   for (const [kind, [fallbackModel, fallbackUrl]] of Object.entries(MODEL_DEFAULTS)) {
-    const prefix = 'VIMAX_' + kind.toUpperCase();
+    const prefix = 'SHOTFLOW_' + kind.toUpperCase();
     const override = process.env[prefix + '_MODEL'];
     const current = override || sections[kind].model || fallbackModel;
     const base = process.env[prefix + '_BASE_URL'] || sections[kind].base_url || fallbackUrl;

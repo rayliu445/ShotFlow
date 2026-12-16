@@ -1,5 +1,5 @@
 [project]
-name = "vimax"
+name = "shotflow"
 version = "1.3.0"
 description = "Agentic video generation with idea, script, novel, TUI, and Web UI workflows"
 readme = "readme.md"
@@ -25,14 +25,14 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/HKUDS/ViMax"
-Issues = "https://github.com/HKUDS/ViMax/issues"
+Homepage = "https://github.com/rayliu445/ShotFlow"
+Issues = "https://github.com/rayliu445/ShotFlow/issues"
 
 [project.optional-dependencies]
 mcp = ["mcp>=2.3,<3"]
 
 [project.scripts]
-vimax = "vimax_cli:main"
+shotflow = "shotflow_cli:main"
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -41,42 +41,42 @@ build-backend = "hatchling.build"
 [tool.hatch.build]
 exclude = [
     "**/__pycache__", "**/*.pyc", "**/.env*", "**/node_modules", "**/dist",
-    "configs/*.local.yaml", "configs/*.local.json", "**/.vimax", "**/.working_dir",
+    "configs/*.local.yaml", "configs/*.local.json", "**/.shotflow", "**/.working_dir",
 ]
 
 [tool.hatch.build.targets.wheel]
 only-include = [
     "agent_runtime", "agents", "interfaces", "pipelines", "tools", "utils",
     "cli_entrypoints", "prompts/agent.md", "prompts/workflow.md",
-    "configs/agent.example.yaml", "assets/vimax.png", "ui", "web",
+    "configs/agent.example.yaml", "assets/shotflow.png", "ui", "web",
 ]
 dev-mode-dirs = ["cli_entrypoints"]
 
 [tool.hatch.build.targets.wheel.sources]
 cli_entrypoints = ""
-agent_runtime = "vimax_package/app/agent_runtime"
-agents = "vimax_package/app/agents"
-interfaces = "vimax_package/app/interfaces"
-pipelines = "vimax_package/app/pipelines"
-tools = "vimax_package/app/tools"
-utils = "vimax_package/app/utils"
-prompts = "vimax_package/app/prompts"
-configs = "vimax_package/app/configs"
-assets = "vimax_package/app/assets"
-ui = "vimax_package/app/ui"
-web = "vimax_package/app/web"
+agent_runtime = "shotflow_package/app/agent_runtime"
+agents = "shotflow_package/app/agents"
+interfaces = "shotflow_package/app/interfaces"
+pipelines = "shotflow_package/app/pipelines"
+tools = "shotflow_package/app/tools"
+utils = "shotflow_package/app/utils"
+prompts = "shotflow_package/app/prompts"
+configs = "shotflow_package/app/configs"
+assets = "shotflow_package/app/assets"
+ui = "shotflow_package/app/ui"
+web = "shotflow_package/app/web"
 
 [tool.hatch.build.targets.wheel.force-include]
-"main_agent.py" = "vimax_package/app/main_agent.py"
-"main_mcp.py" = "vimax_package/app/main_mcp.py"
-"main_cli.py" = "vimax_package/app/main_cli.py"
+"main_agent.py" = "shotflow_package/app/main_agent.py"
+"main_mcp.py" = "shotflow_package/app/main_mcp.py"
+"main_cli.py" = "shotflow_package/app/main_cli.py"
 
 [tool.hatch.build.targets.sdist]
 only-include = [
     "pyproject.toml", "readme.md", "README_ZH.md", "LICENSE", "cli_entrypoints",
     "agent_runtime", "agents", "interfaces", "pipelines", "tools", "utils",
     "main_agent.py", "main_mcp.py", "main_cli.py", "prompts/agent.md", "prompts/workflow.md",
-    "configs/agent.example.yaml", "assets/vimax.png", "ui", "web",
+    "configs/agent.example.yaml", "assets/shotflow.png", "ui", "web",
     "integrations", ".agents/plugins/marketplace.json",
 ]
 

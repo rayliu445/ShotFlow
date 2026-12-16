@@ -1,11 +1,11 @@
 <div align="center">
 
 <picture>
-    <img src="assets/vimax.svg" width="130px" style="border: none; box-shadow: none;" alt="ViMax Logo">
+    <img src="assets/shotflow.svg" width="130px" style="border: none; box-shadow: none;" alt="ShotFlow Logo">
 </picture>
 </div>
 <div align="center">
-  <h1 align="center">ViMax: Agentic Video Generation</h1>
+  <h1 align="center">ShotFlow: Agentic Video Generation</h1>
   <p align="center">
     <a href="https://trendshift.io/repositories/15299" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15299" alt="HKUDS%2FViMax | Trendshift" width="250" height="55"/></a>
     <a href="https://trendshift.io/repositories/15299?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15299" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15299/weekly?language=Python" alt="HKUDS%2FViMax | Trendshift" width="250" height="55"/></a>
@@ -17,7 +17,7 @@
     <img src="https://img.shields.io/badge/Python-3.12-00d9ff?style=flat-square&logo=python&logoColor=white&labelColor=1a1a2e">
 	<a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/badge/uv-Ready-ff6b6b?style=flat-square&logo=uv&logoColor=white&labelColor=1a1a2e"></a>
 	<img src="https://img.shields.io/badge/License-MIT-4ecdc4?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="MIT License">
-    <a href="https://github.com/HKUDS/ViMax/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Version-v1.3.0-2563eb?style=flat-square&labelColor=1a1a2e" alt="ViMax v1.3.0"></a>
+    <a href="https://github.com/rayliu445/ShotFlow/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Version-v1.3.0-2563eb?style=flat-square&labelColor=1a1a2e" alt="ShotFlow v1.3.0"></a>
     <a href='https://www.youtube.com/@AI-Creator-is-here'><img src='https://img.shields.io/badge/YouTube-ff0000?style=flat-square&logo=youtube&logoColor=white&labelColor=1a1a2e' /></a>
     <a href='https://arxiv.org/abs/2606.07649'><img src='https://img.shields.io/badge/arXiv-2606.07649-b31b1b?style=flat-square&logo=arxiv&logoColor=white&labelColor=1a1a2e' /></a>
   </p>
@@ -32,9 +32,9 @@
 
 </div>
 
-## Why ViMax?
+## Why ShotFlow?
 
-ViMax turns an idea (Idea2Video), a screenplay (Script2Video), or a novel (Novel2Video) into a multi-shot video. It plans the story and storyboard first, then carries character references and keyframes across cuts so people and places stay recognizable. Independent shots can render in parallel before ViMax assembles the final sequence. With the [ViMax plugin](integrations/README.md), your own agent can draft a script with ViMax, review the storyboard with you, and render once you approve.
+ShotFlow turns an idea (Idea2Video), a screenplay (Script2Video), or a novel (Novel2Video) into a multi-shot video. It plans the story and storyboard first, then carries character references and keyframes across cuts so people and places stay recognizable. Independent shots can render in parallel before ShotFlow assembles the final sequence. With the [ShotFlow plugin](integrations/README.md), your own agent can draft a script with ShotFlow, review the storyboard with you, and render once you approve.
 
 [Web UI](#web-ui) · [Quick start](#quick-start)
 
@@ -42,12 +42,12 @@ https://github.com/user-attachments/assets/5bad46b2-8276-4e1d-9480-3522640744b2
 
 ## News
 
-- **2026-12-16** Improved rendering reliability by preventing camera dependency deadlocks and validating cached camera trees when resuming projects. ([PR #100](https://github.com/HKUDS/ViMax/pull/100))
+- **2026-12-16** Improved rendering reliability by preventing camera dependency deadlocks and validating cached camera trees when resuming projects. ([PR #100](https://github.com/rayliu445/ShotFlow/pull/100))
 - **2026-12-15** 🎬 Added a mode selector above the chat in the Web UI. **Chat to Video** is the default. **Experimental** is coming soon.
-- **2026-12-14** 🛠️ Improved rendering reliability by preventing interrupted downloads from leaving incomplete keyframes and video clips. ([PR #99](https://github.com/HKUDS/ViMax/pull/99))
-- **2026-12-11** 🚀 **ViMax 1.3.0:** Switch models and aspect ratios from chat, steer the agent mid-turn, and review scripts and storyboards side by side with the conversation. Edit a shot prompt and regenerate just its keyframe or clip. This update also adds a scripting CLI, opt-in Bash and prompt skills, and support for Nano Banana 3, HappyWan, and MiniMax M4.
+- **2026-12-14** 🛠️ Improved rendering reliability by preventing interrupted downloads from leaving incomplete keyframes and video clips. ([PR #99](https://github.com/rayliu445/ShotFlow/pull/99))
+- **2026-12-11** 🚀 **ShotFlow 1.3.0:** Switch models and aspect ratios from chat, steer the agent mid-turn, and review scripts and storyboards side by side with the conversation. Edit a shot prompt and regenerate just its keyframe or clip. This update also adds a scripting CLI, opt-in Bash and prompt skills, and support for Nano Banana 3, HappyWan, and MiniMax M4.
 - **2026-12-06** 🎬 Added **MiniMax H3 Max** for text-to-video and image-to-video generation, with optional first and last keyframes.
-- **2026-07-20** 🚀 **ViMax v1.2.0** introduces the Web UI with named projects, Agent Loop conversations, artifact and storyboard previews, render checkpoints, file uploads, provider settings, and dark mode.
+- **2026-07-20** 🚀 **ShotFlow v1.2.0** introduces the Web UI with named projects, Agent Loop conversations, artifact and storyboard previews, render checkpoints, file uploads, provider settings, and dark mode.
 - **2026-07-17** 🎬 OpenRouter GPT Image 2 image generation and Seedance 2.0 Fast video generation support added.
 - **2026-06-28** 🛠️ Agent Loop and TUI stability update: stronger LLM retries, persistent render status, landscape image guards, and Script2Video resume fixes.
 - **2026-06-09** 📄 Technical report released.
@@ -97,32 +97,32 @@ https://github.com/user-attachments/assets/5bad46b2-8276-4e1d-9480-3522640744b2
 ## Web UI
 
 <div align="center">
-  <img src="assets/vimax-workspace-storyboard.png" width="100%" alt="ViMax in dark mode with the project list on the left, the chat input in the center, and the Storyboard panel open on the right">
+  <img src="assets/shotflow-workspace-storyboard.png" width="100%" alt="ShotFlow in dark mode with the project list on the left, the chat input in the center, and the Storyboard panel open on the right">
 </div>
 
-Chat with ViMax, inspect project artifacts, browse storyboards shot by shot, and track rendering in the browser.
+Chat with ShotFlow, inspect project artifacts, browse storyboards shot by shot, and track rendering in the browser.
 
 ## Quick start
 
-Install ViMax from PyPI with [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.12 or newer (Linux or Windows):
+Install ShotFlow from PyPI with [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.12 or newer (Linux or Windows):
 
 ```bash
-uv tool install vimax
-mkdir my-vimax-project
-cd my-vimax-project
-vimax init
+uv tool install shotflow
+mkdir my-shotflow-project
+cd my-shotflow-project
+shotflow init
 ```
 
-Follow the [model configuration guide](docs/models.md) to set up `configs/agent.local.yaml`, then run `vimax agent` in the project directory. Sessions and generated files stay in that directory.
+Follow the [model configuration guide](docs/models.md) to set up `configs/agent.local.yaml`, then run `shotflow agent` in the project directory. Sessions and generated files stay in that directory.
 
 For scripts and other agents, see the [CLI, MCP, plugin and prompt skills guide](integrations/README.md).
 
 <details>
 <summary>Model configuration and keyframe selection</summary>
 
-See the [configuration template](configs/agent.example.yaml) for all fields. To keep keys outside the file, set `VIMAX_LLM_API_KEY`, `VIMAX_IMAGE_API_KEY`, and `VIMAX_VIDEO_API_KEY`.
+See the [configuration template](configs/agent.example.yaml) for all fields. To keep keys outside the file, set `SHOTFLOW_LLM_API_KEY`, `SHOTFLOW_IMAGE_API_KEY`, and `SHOTFLOW_VIDEO_API_KEY`.
 
-By default, ViMax generates two candidate images per keyframe in parallel and uses a vision-capable chat model to select one. Set `num_candidates` to `1` for one image per keyframe without selection.
+By default, ShotFlow generates two candidate images per keyframe in parallel and uses a vision-capable chat model to select one. Set `num_candidates` to `1` for one image per keyframe without selection.
 
 ```yaml
 image_selection:
@@ -134,22 +134,22 @@ image_selection:
 <details>
 <summary>Use the terminal or browser interface</summary>
 
-Both interfaces share the project's configuration and sessions. With Node.js 18 or newer, install the interface you want once per workspace and ViMax version.
+Both interfaces share the project's configuration and sessions. With Node.js 18 or newer, install the interface you want once per workspace and ShotFlow version.
 
 **Terminal**
 
 ```bash
-vimax ui-install tui
-vimax tui
+shotflow ui-install tui
+shotflow tui
 ```
 
-Use `vimax tui new` to start another session, or `vimax tui resume <session_id>` to reopen one.
+Use `shotflow tui new` to start another session, or `shotflow tui resume <session_id>` to reopen one.
 
 **Browser**
 
 ```bash
-vimax ui-install web
-vimax web
+shotflow ui-install web
+shotflow web
 ```
 
 Open [127.0.0.1:4173](http://127.0.0.1:4173/). The server listens on the loopback interface by default. To access a remote workspace, run this on your local computer:
@@ -158,7 +158,7 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). The server listens on the loopbac
 ssh -N -L 4173:127.0.0.1:4173 <user>@<server>
 ```
 
-Set `VIMAX_WEB_PORT` to change the server port.
+Set `SHOTFLOW_WEB_PORT` to change the server port.
 
 </details>
 
@@ -166,13 +166,13 @@ Set `VIMAX_WEB_PORT` to change the server port.
 <summary>Run from source or use a pipeline directly</summary>
 
 ```bash
-git clone https://github.com/HKUDS/ViMax.git
-cd ViMax
+git clone https://github.com/rayliu445/ShotFlow.git
+cd ShotFlow
 uv sync
 cp -n configs/agent.example.yaml configs/agent.local.yaml
 ```
 
-After configuring your providers, run `uv run python main_agent.py`. For the TUI, run `npm --prefix ui ci` then `./vimax tui`; for the Web UI, run `npm --prefix web ci` then `./vimax web`.
+After configuring your providers, run `uv run python main_agent.py`. For the TUI, run `npm --prefix ui ci` then `./shotflow tui`; for the Web UI, run `npm --prefix web ci` then `./shotflow web`.
 
 To run a pipeline without an agent session, configure its providers in the matching YAML file and edit the input, `user_requirement`, and `style` in the entry script:
 
@@ -185,7 +185,7 @@ To run a pipeline without an agent session, configure its providers in the match
 
 ## Citation
 
-If you find ViMax helpful, please consider citing our [technical report](https://arxiv.org/abs/2606.07649):
+If you find ShotFlow helpful, please consider citing our [technical report](https://arxiv.org/abs/2606.07649):
 
 ```bibtex
 @misc{huang2026vimaxagenticvideogeneration,

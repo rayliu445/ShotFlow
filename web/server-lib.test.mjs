@@ -7,7 +7,7 @@ import {deleteSession, listSessionArtifacts, nextGenerating, readSessionHistory,
 const roots = [];
 
 it('tracks concurrent generation by workflow, scene, shot and media type', () => {
-  const step = (current, stage, m = {}) => nextGenerating(current, {type: 'tool_progress', tool: {name: 'vimax_render_video'},
+  const step = (current, stage, m = {}) => nextGenerating(current, {type: 'tool_progress', tool: {name: 'shotflow_render_video'},
     progress: {stage, metadata: {session_id: 'p', workflow: 'idea2video', scene_idx: 1, shot_idx: 0, frame_type: 'first_frame', ...m}}}, 'p');
   const frames = step([], 'frame_start');
   expect(step(frames, 'video_clip_waiting_for_frames')).toBe(frames);
@@ -17,7 +17,7 @@ it('tracks concurrent generation by workflow, scene, shot and media type', () =>
   expect(both).toEqual(['idea2video/scene_1/shots/0/first_frame.png', 'idea2video/scene_2/shots/0/video.mp4']);
   expect(step(both, 'frame_done')).toEqual([both[1]]);
   expect(step([], 'video_clip_start', {workflow: 'novel2video', event_idx: 3})).toEqual(['novel2video/videos/event_3/scene_1/shots/0/video.mp4']);
-  expect(nextGenerating(both, {type: 'tool_result', tool_result: {name: 'vimax_render_video', ok: false}}, 'p')).toEqual([]);
+  expect(nextGenerating(both, {type: 'tool_result', tool_result: {name: 'shotflow_render_video', ok: false}}, 'p')).toEqual([]);
 });
 
 afterEach(async () => {
@@ -26,11 +26,11 @@ afterEach(async () => {
 });
 
 async function fixture() {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'vimax-web-'));
+  const root = await mkdtemp(path.join(os.tmpdir(), 'shotflow-web-'));
   roots.push(root);
-  await mkdir(path.join(root, '.vimax', 'logs'), {recursive: true});
+  await mkdir(path.join(root, '.shotflow', 'logs'), {recursive: true});
   await mkdir(path.join(root, '.working_dir', 'session-1', 'script2video', 'shots', '0'), {recursive: true});
-  await writeFile(path.join(root, '.vimax', 'sessions.json'), JSON.stringify({
+  await writeFile(path.join(root, '.shotflow', 'sessions.json'), JSON.stringify({
     active_session_id: 'session-1',
     sessions: {
       'session-1': {session_id: 'session-1', project_name: 'Ocean campaign', working_dir: '.working_dir/session-1', stage: 'rendering', updated_at: '2026-07-17T10:00:00'},
@@ -49,7 +49,7 @@ describe('web bridge state', () => {
 
   it('restores persisted turn history', async () => {
     const root = await fixture();
-    await writeFile(path.join(root, '.vimax', 'logs', 'loop_history.jsonl'), `${JSON.stringify({
+    await writeFile(path.join(root, '.shotflow', 'logs', 'loop_history.jsonl'), `${JSON.stringify({
       session_id: 'session-1', turn_id: 'turn-1', raw_user_input: 'Make a film', final_assistant_text: 'Planning is ready', status: 'completed', tool_rounds: [],
     })}\n`);
     const history = await readSessionHistory(root, 'session-1');
@@ -58,7 +58,7 @@ describe('web bridge state', () => {
 
   it('hides workspace upload metadata from restored user messages', async () => {
     const root = await fixture();
-    await writeFile(path.join(root, '.vimax', 'logs', 'loop_history.jsonl'), `${JSON.stringify({
+    await writeFile(path.join(root, '.shotflow', 'logs', 'loop_history.jsonl'), `${JSON.stringify({
       session_id: 'session-1',
       turn_id: 'turn-upload',
       raw_user_input: 'Use this script <workspace_uploads>["uploads/script.txt"]</workspace_uploads>',
@@ -69,12 +69,12 @@ describe('web bridge state', () => {
 
   it('does not expose successful tool result payloads in restored history', async () => {
     const root = await fixture();
-    await writeFile(path.join(root, '.vimax', 'logs', 'loop_history.jsonl'), `${JSON.stringify({
+    await writeFile(path.join(root, '.shotflow', 'logs', 'loop_history.jsonl'), `${JSON.stringify({
       session_id: 'session-1',
       turn_id: 'turn-tool',
       raw_user_input: 'Plan a video',
       tool_rounds: [{tool_results: [{
-        name: 'vimax_narrative_planning',
+        name: 'shotflow_narrative_planning',
         ok: true,
         content: JSON.stringify({session_id: 'session-1', working_dir: '.working_dir/session-1', generated: ['script.json']}),
       }]}],
@@ -122,7 +122,7 @@ describe('web bridge state', () => {
 
   it('deletes project state, artifacts, and matching log records', async () => {
     const root = await fixture();
-    const logPath = path.join(root, '.vimax', 'logs', 'loop_history.jsonl');
+    const logPath = path.join(root, '.shotflow', 'logs', 'loop_history.jsonl');
     await writeFile(logPath, [
       JSON.stringify({session_id: 'session-1', raw_user_input: 'Delete me'}),
       JSON.stringify({session_id: 'session-2', raw_user_input: 'Keep me'}),

@@ -33,7 +33,7 @@ def resolve_structured_output_method(method: Optional[str] = None) -> str:
     """Resolve the structured output strategy from explicit argument or environment."""
     if method is not None:
         return normalize_structured_output_method(method)
-    env_value = os.environ.get("VIMAX_STRUCTURED_OUTPUT_METHOD")
+    env_value = os.environ.get("SHOTFLOW_STRUCTURED_OUTPUT_METHOD")
     if env_value:
         return normalize_structured_output_method(env_value)
     return DEFAULT_STRUCTURED_OUTPUT_METHOD

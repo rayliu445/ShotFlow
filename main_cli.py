@@ -49,8 +49,8 @@ def execute(args, workspace):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="vimax cli", description=__doc__)
-    parser.add_argument("--workspace", type=Path, default=Path(os.environ.get("VIMAX_WORKSPACE_ROOT", ".")))
+    parser = argparse.ArgumentParser(prog="shotflow cli", description=__doc__)
+    parser.add_argument("--workspace", type=Path, default=Path(os.environ.get("SHOTFLOW_WORKSPACE_ROOT", ".")))
     sub = parser.add_subparsers(dest="command", required=True)
     plan = sub.add_parser("plan", help="Start text-only planning")
     plan.add_argument("workflow", choices=PIPELINES)

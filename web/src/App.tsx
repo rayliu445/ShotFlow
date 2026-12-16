@@ -111,7 +111,7 @@ export default function App() {
     if (selectedRef.current === id) return;
     selectedRef.current = id;
     ++artifactRequest.current;
-    try { window.sessionStorage.setItem('vimax.project', id); } catch { /* storage unavailable */ }
+    try { window.sessionStorage.setItem('shotflow.project', id); } catch { /* storage unavailable */ }
     setSelectedSessionId(id);
     setDraftRatio(undefined);
     setArtifacts([]);
@@ -125,7 +125,7 @@ export default function App() {
     void refreshSessions().then((state) => {
       if (cancelled || selectedRef.current) return;
       let saved = '';
-      try { saved = window.sessionStorage.getItem('vimax.project') || ''; } catch { /* storage unavailable */ }
+      try { saved = window.sessionStorage.getItem('shotflow.project') || ''; } catch { /* storage unavailable */ }
       selectProject(state.sessions.some((s) => s.sessionId === saved) ? saved : state.activeSessionId);
     }).catch((error) => { if (!cancelled) setLoadError(String(error)); });
     return () => { cancelled = true; };
@@ -420,7 +420,7 @@ export default function App() {
                 }
               }}
               placeholder={chat.busy ? 'Guide this turn…' : 'Turn an idea, script, or novel into a video…'}
-              aria-label="Message ViMax"
+              aria-label="Message ShotFlow"
               rows={1}
             />
             {(workspaceUploads.length > 0 || uploadingFiles) && (
@@ -536,7 +536,7 @@ function Sidebar({open, mobileOpen, sessions, selectedSessionId, activeView, onT
       {mobileOpen && <button className="sidebar-scrim" onClick={onMobileClose} aria-label="Close navigation" />}
       <ResizablePanel side="navigation" className={`sidebar ${open ? 'is-open' : 'is-collapsed'} ${mobileOpen ? 'is-mobile-open' : ''}`}>
         <div className="sidebar-brand">
-          <strong>ViMax</strong>
+          <strong>ShotFlow</strong>
           <button className="icon-button sidebar-collapse desktop-only" onClick={onToggle} aria-label="Collapse navigation">
             <PanelLeftClose size={17} />
           </button>
@@ -577,7 +577,7 @@ function Sidebar({open, mobileOpen, sessions, selectedSessionId, activeView, onT
 function EmptyState() {
   return (
     <section className="empty-state">
-      <img className="empty-state-logo" src="/vimax.svg" alt="ViMax" draggable={false} />
+      <img className="empty-state-logo" src="/shotflow.svg" alt="ShotFlow" draggable={false} />
       <h1>What should we create?</h1>
     </section>
   );
@@ -661,7 +661,7 @@ function ThinkingRow({messages}: {messages: Message[]}) {
   return (
     <div className="thinking-row">
       <span className="thinking-mark"><i /><i /><i /></span>
-      <span>{running ? `${humanize(running.tool || 'ViMax')} · ${running.text}` : 'ViMax is thinking'}</span>
+      <span>{running ? `${humanize(running.tool || 'ShotFlow')} · ${running.text}` : 'ShotFlow is thinking'}</span>
     </div>
   );
 }

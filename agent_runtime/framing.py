@@ -1,4 +1,4 @@
-"""Formats verified across ViMax's keyframe and clip adapters."""
+"""Formats verified across ShotFlow's keyframe and clip adapters."""
 
 import json
 from pathlib import Path

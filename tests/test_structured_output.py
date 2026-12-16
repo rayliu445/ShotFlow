@@ -337,10 +337,10 @@ class StructuredOutputHelperTests(unittest.IsolatedAsyncioTestCase):
         res = await ainvoke_structured_output(model, _SampleSchema, lambda fmt: [("human", "hi")])
         self.assertEqual(res, _SampleSchema(name="generic", count=9))
 
-        with patch.dict(os.environ, {"VIMAX_STRUCTURED_OUTPUT_METHOD": "prompt"}):
+        with patch.dict(os.environ, {"SHOTFLOW_STRUCTURED_OUTPUT_METHOD": "prompt"}):
             res_prompt = await ainvoke_structured_output(model, _SampleSchema, lambda fmt: [("human", fmt)])
         self.assertEqual(res_prompt, _SampleSchema(name="prompt_only", count=8))
 
-        with patch.dict(os.environ, {"VIMAX_STRUCTURED_OUTPUT_METHOD": "invalid_mode"}):
+        with patch.dict(os.environ, {"SHOTFLOW_STRUCTURED_OUTPUT_METHOD": "invalid_mode"}):
             with self.assertRaises(ValueError):
                 await ainvoke_structured_output(model, _SampleSchema, lambda fmt: [("human", fmt)])

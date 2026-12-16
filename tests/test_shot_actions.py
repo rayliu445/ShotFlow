@@ -50,7 +50,7 @@ def test_regenerate_image_uses_saved_prompt_and_only_replaces_keyframe(project):
     workspace, root, shot = project
     (shot / "first_frame_selector_output.json").write_text(json.dumps({"text_prompt": "Moonlit", "reference_image_path_and_text_pairs": []}))
     generator = Mock(generate_single_image=AsyncMock(return_value=output(b"new image")))
-    with patch("agent_runtime.config.image_num_candidates", return_value=1), patch("agent_runtime.vimax_adapters._build_image_generator", return_value=generator):
+    with patch("agent_runtime.config.image_num_candidates", return_value=1), patch("agent_runtime.shotflow_adapters._build_image_generator", return_value=generator):
         asyncio.run(render(root, shot, "image", "16:9", workspace))
     assert "Moonlit" in generator.generate_single_image.await_args.kwargs["prompt"]
     assert (shot / "first_frame.png").read_bytes() == b"new image"
@@ -60,7 +60,7 @@ def test_regenerate_image_uses_saved_prompt_and_only_replaces_keyframe(project):
 def test_clip_uses_current_inputs_and_retains_previous_take_on_failure(project):
     workspace, root, shot = project
     generator = Mock(generate_single_video=AsyncMock(side_effect=[output(b""), output(b"new clip")]))
-    with patch("agent_runtime.vimax_adapters._build_video_generator", return_value=generator):
+    with patch("agent_runtime.shotflow_adapters._build_video_generator", return_value=generator):
         with pytest.raises(ActionError, match="empty"):
             asyncio.run(render(root, shot, "video", "16:9", workspace))
         assert (shot / "video.mp4").read_bytes() == b"original clip"
@@ -80,8 +80,8 @@ def test_retake_uses_new_candidates_and_configured_selector(project):
     images = [ImageOutput("pil", "png", Image.new("RGB", (16, 9), (i, 0, 0))) for i in (1, 2)]
     generator = Mock(generate_single_image=AsyncMock(side_effect=images))
     with patch("agent_runtime.config.image_num_candidates", return_value=2), \
-         patch("agent_runtime.vimax_adapters._build_image_generator", return_value=generator), \
-         patch("agent_runtime.vimax_adapters._build_chat_model", return_value=object()), \
+         patch("agent_runtime.shotflow_adapters._build_image_generator", return_value=generator), \
+         patch("agent_runtime.shotflow_adapters._build_chat_model", return_value=object()), \
          patch("agents.best_image_selector.BestImageSelector.select", new_callable=AsyncMock, return_value=Mock(best_image_index=1, reason="Composition")) as select:
         asyncio.run(render(root, shot, "image", "16:9", workspace))
     assert generator.generate_single_image.await_count == 2

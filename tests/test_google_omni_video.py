@@ -66,21 +66,21 @@ class GoogleOmniVideoTests(unittest.IsolatedAsyncioTestCase):
 
 
 def test_runtime_routes_google_models(monkeypatch):
-    from agent_runtime import vimax_adapters as adapters
+    from agent_runtime import shotflow_adapters as adapters
     import pytest
 
     for section in ("IMAGE", "VIDEO"):
-        monkeypatch.setenv(f"VIMAX_{section}_BASE_URL", "https://generativelanguage.googleapis.com")
-        monkeypatch.setenv(f"VIMAX_{section}_API_KEY", "offline-test")
-    monkeypatch.setenv("VIMAX_IMAGE_MODEL", "gemini-test-image")
+        monkeypatch.setenv(f"SHOTFLOW_{section}_BASE_URL", "https://generativelanguage.googleapis.com")
+        monkeypatch.setenv(f"SHOTFLOW_{section}_API_KEY", "offline-test")
+    monkeypatch.setenv("SHOTFLOW_IMAGE_MODEL", "gemini-test-image")
     with patch.object(adapters, "ImageGeneratorNanobananaGoogleAPI") as image:
         assert adapters._build_image_generator() is image.return_value
         image.assert_called_once_with(api_key="offline-test", model="gemini-test-image")
-    monkeypatch.setenv("VIMAX_VIDEO_MODEL", "gemini-omni-1.2-flash")
+    monkeypatch.setenv("SHOTFLOW_VIDEO_MODEL", "gemini-omni-1.2-flash")
     assert isinstance(adapters._build_video_generator(), VideoGeneratorOmniGoogleAPI)
-    monkeypatch.setenv("VIMAX_VIDEO_MODEL", "veo-3.1-generate-preview")
+    monkeypatch.setenv("SHOTFLOW_VIDEO_MODEL", "veo-3.1-generate-preview")
     with patch.object(adapters, "VideoGeneratorVeoGoogleAPI") as veo:
         assert adapters._build_video_generator() is veo.return_value
-    monkeypatch.setenv("VIMAX_VIDEO_MODEL", "unknown-model")
+    monkeypatch.setenv("SHOTFLOW_VIDEO_MODEL", "unknown-model")
     with pytest.raises(RuntimeError, match="Unsupported Google video model"):
         adapters._build_video_generator()

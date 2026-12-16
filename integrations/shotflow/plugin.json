@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "shotflow",
+  "version": "0.1.0",
+  "description": "Plan storyboards, render videos, and inspect artifacts using ShotFlow.",
+  "author": { "name": "rayliu445" },
+  "repository": "https://github.com/rayliu445/ShotFlow",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ShotFlow",
+        "shortDescription": "Plan and render videos with ShotFlow."
+      }
+    }
+  }
+}

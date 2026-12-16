@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'r
 
 type Side = 'navigation' | 'storyboard';
 const defaults = {navigation: 288, storyboard: 352};
-const key = (side: Side) => 'vimax.panel-width.' + side;
+const key = (side: Side) => 'shotflow.panel-width.' + side;
 
 function limits(side: Side, viewport: number, navigationWidth: number) {
   const left = side === 'navigation';
